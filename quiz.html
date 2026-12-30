@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Pancasila</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Quiz Pancasila</h1>
+    <a href="index.html" class="tombol">Kembali ke Mengenal Pancasila</a>
+  </header>
+  <main>
+    <section class="quiz" id="quiz">
+  <h2 class="judul">Quiz Pancasila</h2>
+  <p class="quiz-intro">Uji pemahamanmu tentang lima sila, makna, dan contoh penerapannya.</p>
+  <div id="quizBox">
+    <div class="quiz-progress" id="quizProgress">Pertanyaan 1 dari 5</div>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <p id="quizFeedback" aria-live="polite"></p>
+    <button class="tombol" id="quizNext" disabled>Soal Berikutnya</button>
+  </div>
+  <div id="quizResult" hidden>
+    <h3>Quiz selesai!</h3>
+    <p id="quizScore"></p>
+    <button class="tombol" onclick="mulaiQuiz()">Ulangi Quiz</button>
+  </div>
+</section>
+  </main>
+  <script>
+const soalQuiz = [
+ {q:"Sila pertama Pancasila berbunyi …",a:["Ketuhanan Yang Maha Esa","Persatuan Indonesia","Kemanusiaan yang Adil dan Beradab","Keadilan Sosial bagi Seluruh Rakyat Indonesia"],c:0,why:"Sila pertama berbunyi Ketuhanan Yang Maha Esa."},
+ {q:"Menghormati teman yang berbeda agama merupakan contoh penerapan sila ke-…",a:["2","1","3","5"],c:1,why:"Menghormati perbedaan agama dan menjaga kerukunan adalah contoh sila pertama."},
+ {q:"Makna sila kedua adalah …",a:["Mengutamakan kepentingan pribadi","Memperlakukan manusia secara adil dan menghormati hak orang lain","Mengambil keputusan tanpa mendengar pendapat","Membeda-bedakan teman"],c:1,why:"Sila kedua menekankan keadilan, penghormatan terhadap hak, dan nilai kemanusiaan."},
+ {q:"Menjaga kerukunan dan menghargai perbedaan budaya mencerminkan sila ke-…",a:["4","5","3","2"],c:2,why:"Menjaga persatuan dan menghargai perbedaan budaya merupakan penerapan sila ketiga."},
+ {q:"Menentukan ketua kelompok melalui musyawarah adalah contoh sila ke-…",a:["1","4","2","5"],c:1,why:"Sila keempat mengutamakan musyawarah dan menghargai pendapat orang lain."},
+ {q:"Sila kelima mengandung makna …",a:["Keadilan dan kesempatan yang sama bagi seluruh rakyat","Mengutamakan satu kelompok saja","Menghindari kerja sama","Memaksakan pendapat sendiri"],c:0,why:"Sila kelima menekankan keadilan sosial, kesejahteraan, dan kesempatan yang sama."},
+ {q:"Berbagi dengan sesama dan tidak pilih kasih merupakan contoh sila ke-…",a:["3","1","5","4"],c:2,why:"Bersikap adil, berbagi, dan tidak pilih kasih adalah contoh penerapan sila kelima."},
+ {q:"Mengutamakan kepentingan bersama di atas kepentingan pribadi merupakan makna sila ke-…",a:["3","2","1","4"],c:0,why:"Sila ketiga mengajarkan menjaga persatuan dan mengutamakan kepentingan bersama."}
+];
+let quizIndex=0, quizScore=0, quizAnswered=false;
+function mulaiQuiz(){
+ quizIndex=0;quizScore=0;quizAnswered=false;
+ document.getElementById("quizBox").hidden=false;document.getElementById("quizResult").hidden=true;
+ tampilkanSoal();
+}
+function tampilkanSoal(){
+ const s=soalQuiz[quizIndex];
+ document.getElementById("quizProgress").textContent=`Pertanyaan ${quizIndex+1} dari ${soalQuiz.length}`;
+ document.getElementById("quizQuestion").textContent=s.q;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("quizNext").disabled=true;
+ document.getElementById("quizNext").textContent=quizIndex===soalQuiz.length-1?"Lihat Hasil":"Soal Berikutnya";
+ const opts=document.getElementById("quizOptions");opts.innerHTML="";
+ s.a.forEach((jawab,i)=>{
+  const b=document.createElement("button");b.className="quiz-option";b.textContent=jawab;
+  b.onclick=()=>pilihJawaban(i);opts.appendChild(b);
+ });
+}
+function pilihJawaban(i){
+ if(quizAnswered)return;quizAnswered=true;
+ const s=soalQuiz[quizIndex], buttons=document.querySelectorAll(".quiz-option");
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===s.c)b.classList.add("benar");else if(j===i)b.classList.add("salah");});
+ if(i===s.c){quizScore++;document.getElementById("quizFeedback").textContent="Benar! "+s.why;}
+ else document.getElementById("quizFeedback").textContent="Belum tepat. "+s.why;
+ document.getElementById("quizNext").disabled=false;
+}
+document.getElementById("quizNext").onclick=()=>{
+ if(quizIndex<soalQuiz.length-1){quizIndex++;quizAnswered=false;tampilkanSoal();}
+ else{document.getElementById("quizBox").hidden=true;document.getElementById("quizResult").hidden=false;document.getElementById("quizScore").textContent=`Nilaimu ${quizScore} dari ${soalQuiz.length}. ${quizScore===soalQuiz.length?"Hebat, semua jawaban benar!":"Terus belajar dan coba lagi ya!"}`;}
+};
+mulaiQuiz();
+
+  </script>
+</body>
+</html>

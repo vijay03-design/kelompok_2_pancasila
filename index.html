@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mengenal Pancasila</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<h2>Pancasila</h2>
+<div>
+<a href="#">Beranda</a>
+<a href="#sila">Lima Sila</a>
+</div>
+</nav>
+
+<header>
+<h1>Mengenal Pancasila</h1>
+<p>Dasar Negara, Jiwa Bangsa Indonesia</p>
+</header>
+
+<main class="container" id="sila">
+
+<h2 class="judul">Lima Sila Pancasila</h2>
+
+<div class="kartu-sila" id="daftarSila"></div>
+
+<section class="detail" id="detail">
+
+<div class="detail-ikon" id="ikonDetail">⭐</div>
+
+<div class="detail-isi">
+
+<h2 id="judulDetail">Sila ke-1: Ketuhanan Yang Maha Esa</h2>
+
+<h3>Bunyi Sila</h3>
+<p id="bunyiDetail">Ketuhanan Yang Maha Esa.</p>
+
+<h3>Makna</h3>
+<p id="maknaDetail">
+Ketuhanan Yang Maha Esa memiliki makna bahwa setiap warga negara Indonesia harus percaya dan bertakwa kepada Tuhan Yang Maha Esa sesuai dengan agama dan kepercayaan masing-masing. Sila ini mengajarkan manusia untuk menghormati perbedaan agama, menjunjung tinggi kebebasan beribadah, serta tidak memaksakan keyakinan kepada orang lain. Selain itu, sila pertama juga mengandung nilai toleransi, saling menghargai, dan menjaga kerukunan antarumat beragama agar tercipta kehidupan masyarakat yang damai, harmonis, dan saling menghormati.
+</p>
+
+<img src="images/sila1.jpeg" id="gambarDetail" class="gambar-sila" alt="Gambar penerapan Pancasila">
+
+<h3>Contoh Penerapan</h3>
+<p id="contohDetail">
+Menghormati teman atau tetangga yang sedang menjalankan ibadah sesuai dengan agama dan kepercayaannya, tidak mengganggu orang lain ketika beribadah, serta memberikan kebebasan kepada setiap orang untuk menjalankan ajaran agamanya. Selain itu, kita dapat menerapkan sila pertama dengan tidak membeda-bedakan teman berdasarkan agama, tetap menjalin hubungan baik dengan orang yang memiliki keyakinan berbeda, membantu sesama tanpa memandang latar belakang agama, serta menjaga sikap toleransi dalam kehidupan sehari-hari demi menciptakan lingkungan yang rukun dan damai.
+</p>
+
+<button class="tombol" onclick="tampilkanSila(0)">
+Kembali ke Sila 1
+</button>
+
+</div>
+</section>
+
+<section class="quiz-link-section" id="quiz">
+<h2 class="judul">Quiz Pancasila</h2>
+<p>Sudah mempelajari makna Pancasila? Ayo, uji pemahamanmu melalui quiz.</p>
+<a class="tombol" href="quiz.html">Mulai Quiz</a>
+</section>
+
+</main>
+
+<footer>Pancasila untuk Indonesia || Kelompok 2</footer>
+
+<script>
+
+function tampilkanSila(index) {
+
+const list = document.getElementById("daftarSila");
+list.innerHTML = "";
+
+const ikon = ["⭐", "🤝", "🌳", "🗳️", "⚖️"];
+
+const judul = [
+"Sila ke 1: Ketuhanan Yang Maha Esa",
+"Sila ke 2: Kemanusiaan yang Adil dan Beradab",
+"Sila ke 3: Persatuan Indonesia",
+"Sila ke 4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+"Sila ke 5: Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+];
+
+const bunyi = [
+"Ketuhanan Yang Maha Esa.",
+"Kemanusiaan yang Adil dan Beradab.",
+"Persatuan Indonesia.",
+"Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan.",
+"Keadilan Sosial bagi Seluruh Rakyat Indonesia."
+];
+
+const makna = [
+
+`Ketuhanan Yang Maha Esa memiliki makna bahwa setiap warga negara Indonesia harus percaya dan bertakwa kepada Tuhan Yang Maha Esa sesuai dengan agama dan kepercayaan masing-masing. Sila ini mengajarkan manusia untuk menghormati perbedaan agama, menjunjung tinggi kebebasan beribadah, serta tidak memaksakan keyakinan kepada orang lain. Selain itu, sila pertama juga mengandung nilai toleransi, saling menghargai, dan menjaga kerukunan antarumat beragama agar tercipta kehidupan masyarakat yang damai, harmonis, dan saling menghormati.`,
+
+`Kemanusiaan yang Adil dan Beradab memiliki makna bahwa setiap manusia memiliki hak, kewajiban, dan martabat yang sama sehingga harus diperlakukan secara adil dan penuh rasa hormat. Sila ini mengajarkan kita untuk menjunjung tinggi nilai kemanusiaan, saling menghargai, tidak membeda-bedakan orang berdasarkan suku, agama, ras, maupun status sosial, serta memiliki sikap peduli terhadap sesama. Selain itu, sila kedua mengajarkan pentingnya bersikap adil, sopan, saling membantu, dan tidak melakukan tindakan yang merugikan atau merendahkan orang lain.`,
+
+`Persatuan Indonesia memiliki makna bahwa seluruh masyarakat Indonesia harus menjaga persatuan dan kesatuan meskipun memiliki perbedaan suku, agama, budaya, bahasa, dan adat istiadat. Sila ini mengajarkan pentingnya rasa cinta tanah air, kebersamaan, solidaritas, serta kesediaan untuk mengutamakan kepentingan bangsa di atas kepentingan pribadi atau kelompok. Selain itu, sila ketiga mengingatkan kita bahwa perbedaan bukanlah alasan untuk terpecah belah, melainkan kekayaan bangsa yang harus dihargai dan dijaga bersama demi terciptanya kehidupan yang harmonis.`,
+
+`Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan memiliki makna bahwa setiap keputusan yang berkaitan dengan kepentingan bersama sebaiknya dilakukan melalui musyawarah dengan mengutamakan kebijaksanaan, keadilan, dan rasa tanggung jawab. Sila ini mengajarkan kita untuk menghargai pendapat orang lain, tidak memaksakan kehendak pribadi, serta mengutamakan kepentingan bersama dalam mengambil keputusan. Selain itu, sila keempat menekankan pentingnya sikap demokratis, keterbukaan, dan kesediaan menerima hasil musyawarah demi terciptanya keputusan yang adil dan dapat diterima oleh semua pihak.`,
+
+`Keadilan Sosial bagi Seluruh Rakyat Indonesia memiliki makna bahwa setiap warga negara berhak mendapatkan perlakuan yang adil, kesempatan yang sama, serta kehidupan yang layak dalam berbagai bidang. Sila ini mengajarkan pentingnya keseimbangan antara hak dan kewajiban, sikap saling membantu, menghargai hasil kerja orang lain, serta tidak melakukan tindakan yang merugikan sesama. Selain itu, sila kelima menekankan pentingnya pemerataan kesejahteraan, kepedulian sosial, dan keadilan dalam kehidupan bermasyarakat agar seluruh rakyat Indonesia dapat merasakan manfaat pembangunan dan hidup dengan layak.`
+
+];
+
+const contoh = [
+
+`Menghormati teman atau tetangga yang sedang menjalankan ibadah sesuai dengan agama dan kepercayaannya, tidak mengganggu orang lain ketika beribadah, serta memberikan kebebasan kepada setiap orang untuk menjalankan ajaran agamanya. Selain itu, kita dapat menerapkan sila pertama dengan tidak membeda-bedakan teman berdasarkan agama, tetap menjalin hubungan baik dengan orang yang memiliki keyakinan berbeda, membantu sesama tanpa memandang latar belakang agama, serta menjaga sikap toleransi dalam kehidupan sehari-hari demi menciptakan lingkungan yang rukun dan damai.`,
+
+`Menolong orang yang sedang mengalami kesulitan tanpa memandang latar belakangnya, menghormati hak dan pendapat orang lain, serta tidak melakukan perundungan atau diskriminasi terhadap teman. Selain itu, kita dapat menerapkan sila kedua dengan memperlakukan semua orang secara adil, membantu korban bencana, menghargai orang yang lebih tua maupun lebih muda, serta menyelesaikan permasalahan dengan cara yang baik dan tidak menggunakan kekerasan. Dengan menerapkan nilai kemanusiaan, kita dapat menciptakan lingkungan yang saling menghormati dan penuh kepedulian.`,
+
+`Menghargai perbedaan budaya dan adat istiadat yang ada di Indonesia, berteman dengan siapa saja tanpa membeda-bedakan asal daerah, serta ikut menjaga lingkungan dan keamanan masyarakat. Selain itu, kita dapat menerapkan sila ketiga dengan mengikuti kegiatan gotong royong, menggunakan bahasa Indonesia sebagai bahasa persatuan, menjaga nama baik bangsa, tidak menyebarkan berita bohong yang dapat menimbulkan perpecahan, serta mengutamakan kepentingan bersama dalam kehidupan bermasyarakat. Dengan demikian, persatuan dan kesatuan bangsa dapat terus terjaga meskipun masyarakat Indonesia memiliki banyak perbedaan.`,
+
+`Melakukan musyawarah ketika menentukan keputusan dalam kelompok, menghargai pendapat setiap anggota, serta tidak memaksakan keinginan pribadi kepada orang lain. Selain itu, kita dapat menerapkan sila keempat dengan mengikuti pemilihan ketua kelas secara demokratis, menyelesaikan permasalahan melalui diskusi bersama, memberikan kesempatan kepada setiap orang untuk menyampaikan pendapat, serta menerima hasil keputusan yang telah disepakati bersama dengan penuh tanggung jawab. Dengan menerapkan nilai musyawarah, setiap keputusan dapat diambil secara bijaksana dan hubungan antaranggota masyarakat menjadi lebih harmonis.`,
+
+`Bersikap adil kepada semua teman tanpa membeda-bedakan kemampuan atau latar belakang ekonomi, membantu orang yang membutuhkan, serta menghargai hasil kerja orang lain. Selain itu, kita dapat menerapkan sila kelima dengan membagi tugas kelompok secara adil, tidak mengambil hak orang lain, mengikuti kegiatan sosial untuk membantu masyarakat yang kurang mampu, menggunakan fasilitas umum dengan bertanggung jawab, serta memberikan kesempatan yang sama kepada setiap orang untuk belajar dan berkembang. Dengan menerapkan nilai keadilan sosial, kita dapat membangun kehidupan masyarakat yang sejahtera, saling peduli, dan tidak mementingkan diri sendiri.`
+
+];
+
+for (let i = 0; i < 5; i++) {
+
+const kartu = document.createElement("button");
+
+kartu.className = "kartu" + (i === index ? " aktif" : "");
+
+kartu.innerHTML = `
+<div class="ikon">${ikon[i]}</div>
+<h3>Sila ke ${i+1}</h3>
+`;
+
+kartu.onclick = function() {
+tampilkanSila(i);
+};
+
+list.appendChild(kartu);
+
+}
+
+document.getElementById("ikonDetail").textContent = ikon[index];
+document.getElementById("judulDetail").textContent = judul[index];
+document.getElementById("bunyiDetail").textContent = bunyi[index];
+document.getElementById("maknaDetail").textContent = makna[index];
+document.getElementById("contohDetail").textContent = contoh[index];
+
+document.getElementById("gambarDetail").src = "images/sila" + (index + 1) + ".jpeg";
+
+}
+
+tampilkanSila(0);
+
+</script>
+
+</body>
+</html>

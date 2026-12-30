@@ -1,0 +1,430 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff7f7;
+    color: #222;
+}
+
+/* NAVIGASI */
+nav {
+    background: #a71919;
+    color: #fff;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    font-size: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #ffd6d6;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 50px 20px;
+    background: white;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #a71919;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+    color: #555;
+}
+
+/* CONTAINER */
+.container {
+    padding: 30px 5%;
+}
+
+.judul {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #a71919;
+    font-size: 28px;
+}
+
+/* KARTU SILA */
+.kartu-sila {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.kartu {
+    background: white;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #ddd;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.kartu:hover {
+    transform: translateY(-4px);
+    border-color: #a71919;
+}
+
+.kartu.aktif {
+    background: #a71919;
+    color: white;
+}
+
+.kartu h3 {
+    font-size: 17px;
+}
+
+.ikon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* DETAIL SILA */
+.detail {
+    margin-top: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+
+    /* Susun isi detail dari atas ke bawah */
+    display: block;
+}
+
+/* IKON DETAIL */
+.detail-ikon {
+    font-size: 75px;
+    background: #ffe5e5;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+}
+
+/* GAMBAR SILA */
+.gambar-sila {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: 280px;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+}
+
+/* ISI DETAIL */
+.detail-isi {
+    min-width: 0;
+}
+
+.detail-isi h2 {
+    color: #a71919;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.detail-isi h3 {
+    color: #a71919;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.detail-isi p {
+    line-height: 1.8;
+    text-align: justify;
+    overflow-wrap: break-word;
+}
+
+/* TOMBOL */
+.tombol {
+    display: inline-block;
+    background: #a71919;
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.tombol:hover {
+    background: #7d1111;
+    transform: translateY(-2px);
+}
+
+/* BAGIAN QUIZ */
+.quiz-link-section {
+    margin-top: 55px;
+    padding: 25px 20px 35px;
+    text-align: center;
+    background: white;
+    border-radius: 15px;
+}
+
+.quiz-link-section .judul {
+    margin-bottom: 18px;
+}
+
+.quiz-link-section p {
+    line-height: 1.8;
+    margin-bottom: 18px;
+    color: #555;
+}
+
+.quiz-link-section .tombol {
+    margin-top: 5px;
+}
+
+/* HALAMAN QUIZ */
+.quiz {
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #ddd;
+    max-width: 850px;
+}
+
+.quiz-intro {
+    text-align: center;
+    margin: -10px 0 25px;
+    color: #555;
+}
+
+.quiz-progress {
+    color: #a71919;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#quizQuestion {
+    font-size: 21px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #fff7f7;
+    border: 1px solid #ddd;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: #a71919;
+    background: #ffeaea;
+}
+
+.quiz-option:disabled {
+    cursor: default;
+}
+
+.quiz-option.benar {
+    background: #e3f5e7;
+    border-color: #269447;
+    color: #175d2b;
+}
+
+.quiz-option.salah {
+    background: #ffe4e4;
+    border-color: #c92a2a;
+    color: #8b1717;
+}
+
+#quizFeedback {
+    line-height: 1.6;
+    margin-top: 15px;
+    min-height: 25px;
+}
+
+#quizResult {
+    text-align: center;
+    padding: 20px;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 35px;
+    background: #a71919;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1100px) {
+
+    .kartu-sila {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detail {
+        display: block;
+        padding: 25px;
+    }
+
+    .detail-ikon {
+        width: 110px;
+        height: 110px;
+        font-size: 60px;
+    }
+
+    .gambar-sila {
+        height: 250px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 800px) {
+
+    .kartu-sila {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+        gap: 20px;
+    }
+
+    .detail-ikon {
+        width: 110px;
+        height: 110px;
+        font-size: 60px;
+    }
+
+    .gambar-sila {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        max-height: 350px;
+        object-fit: contain;
+    }
+
+    .detail-isi {
+        width: 100%;
+    }
+
+    .detail-isi p {
+        text-align: left;
+        line-height: 1.8;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .judul {
+        font-size: 24px;
+    }
+}
+
+/* RESPONSIVE HP KECIL */
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    .kartu-sila {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .kartu {
+        padding: 20px 8px;
+    }
+
+    .kartu h3 {
+        font-size: 15px;
+    }
+
+    .ikon {
+        font-size: 32px;
+    }
+
+    .detail {
+        padding: 20px 15px;
+        border-radius: 12px;
+    }
+
+    .detail-isi h2 {
+        font-size: 22px;
+    }
+
+    .detail-isi h3 {
+        font-size: 18px;
+    }
+
+    .detail-isi p {
+        font-size: 15px;
+    }
+
+    .quiz {
+        padding: 20px;
+        margin: 25px 3%;
+    }
+
+    #quizQuestion {
+        font-size: 18px;
+    }
+
+    .quiz-option {
+        font-size: 15px;
+    }
+
+    .quiz-link-section {
+        margin-top: 40px;
+        padding: 25px 15px 30px;
+    }
+}
